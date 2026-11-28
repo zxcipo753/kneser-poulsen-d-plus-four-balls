@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Please cite the archived preprint and formal proof."
+title: "The Kneser–Poulsen volume inequalities for d+4 balls"
+type: software
+authors:
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: Peng
+    given-names: Qian
+contact:
+  - family-names: Peng
+    given-names: Qian
+version: "1.0.0"
+date-released: 2026-11-28
+license: CC-BY-4.0
+repository-code: "https://github.com/PEIWEIWU-AYS/kneser-poulsen-d-plus-four-balls"
+preferred-citation:
+  type: unpublished
+  title: "The Kneser–Poulsen volume inequalities for d+4 balls"
+  authors:
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - family-names: Peng
+      given-names: Qian
+  year: 2026

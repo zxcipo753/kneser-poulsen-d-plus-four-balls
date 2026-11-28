@@ -1,0 +1,11 @@
+Kneser–Poulsen volume inequalities for d+4 balls
+Lean toolchain: leanprover/lean4:v4.19.0 (6caaee842e94)
+mathlib revision: c44e0c8ee63ca166450922a373c7409c5d26b00b
+Lean module sources successfully rebuilt: 54
+Modules in DPlusFour import closure: 54
+Lean source set SHA-256: 41c18e85fe7e6682f659134ebeca29095cad2c47e944a354f430709c1106b926
+KneserPoulsen.volume_d_plus_four: Classical.choice, Quot.sound, propext
+KneserPoulsen.four_dimensions_eight_balls: Classical.choice, Quot.sound, propext
+KneserPoulsen.csikos_power_variation: Classical.choice, Quot.sound, propext
+Kernel replay: 533 logical declarations in 54 project modules; 141 compiler-generated execution helpers excluded
+Result: PASS

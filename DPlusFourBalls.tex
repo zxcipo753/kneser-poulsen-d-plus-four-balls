@@ -1,0 +1,333 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Kneser--Poulsen volume inequalities for d+4 balls},
+  pdfauthor={Peiwei Wu and Qian Peng},pdfkeywords={Kneser--Poulsen conjecture, ball intersection, ball union, spherical wedge, power diagram}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cupvol}{F^{\cup}}
+\newcommand{\capvol}{F^{\cap}}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\title{The Kneser--Poulsen volume inequalities\\ for \(d+4\) balls}
+\author{Peiwei Wu \and Qian Peng}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that for at most \(d+4\) balls in Euclidean \(d\)-space, \(d\ge3\),
+every expansion of the centers weakly increases the volume of the union and
+weakly decreases the volume of the common intersection. The radii may differ.
+This answers Open Problem 13 of Bezdek and L\'angi and includes the case of
+eight balls in four dimensions. We show that the volume of a three-ball cut
+by two affine half-spaces is convex in its squared radius. A circular-arc
+overlap formula expresses this volume as a positive mixture of convex
+functions. Slicing gives the same convexity for the walls in a
+\((d+4)\)-dimensional power diagram. A second finite difference of the
+Csik\'os variation formula then recovers the two \(d\)-dimensional
+volume comparisons. The complete theorem is formally verified in Lean~4.
+\end{abstract}
+
+\section{The comparison}
+Write \(B_d(x,r)\) for the closed Euclidean ball of radius \(r\). Given a
+finite, nonempty labeled configuration \(x=(x_i)\) and
+\(r=(r_i)\in[0,\infty)^N\), put
+\[
+ U_d(x,r)=\vol_d\!\left(\bigcup_{i=1}^N B_d(x_i,r_i)\right),
+ \qquad
+ I_d(x,r)=\vol_d\!\left(\bigcap_{i=1}^N B_d(x_i,r_i)\right).
+\]
+We call \(q\) an expansion of \(p\) if \(\lVert p_i-p_j\rVert\le
+\lVert q_i-q_j\rVert\) for all \(i,j\).
+
+\begin{theorem}\label{th:main}
+Let \(d\ge3\) and \(1\le N\le d+4\). For every expansion \(p\to q\)
+in \(\R^d\) and every \(r\in[0,\infty)^N\),
+\[
+ U_d(p,r)\le U_d(q,r),\qquad I_d(p,r)\ge I_d(q,r).
+\]
+\end{theorem}
+
+Bezdek and Connelly proved both comparisons for \(N\le d+3\)
+\cite[Corollary~4]{BC}. Bezdek singled out \(N=d+4\) as the next case in 2008 \cite[\S6]{B2008}. Bezdek and L\'angi asked for \(N=d+4\) in each
+\(d\ge3\) \cite[\S3.3, Open Problem~13]{BL}. Gorbovickis proved the
+union inequality for larger configurations under a hypothesis limiting
+the number of other balls meeting any pair intersection in the initial
+configuration \cite[Theorem~2.2]{G}. His argument uses higher
+derivatives in a common shift of the squared radii. For \(N=d+4\),
+all \(d+2\) other balls can meet a given pair intersection. Our earlier
+seven-ball proof \cite{WP} obtained the \(d=3\) case by constructing a
+five-dimensional motion. Here we use four extra dimensions and compare
+second differences. The geometric input is a squared-radius convexity
+property of volumes of clipped power-diagram walls.
+
+\section{Two cuts of a three-ball}
+For a measurable set \(K\subset\R^m\), write
+\[
+ W_K(s)=\vol_m\{x\in K:\lVert x\rVert^2\le s\},\qquad s\in\R.
+\]
+This definition gives zero for negative \(s\). Put \(t_+=\max(t,0)\).
+Exact formulas for volumes of spherical wedges also occur in
+sphere--mesh intersection algorithms \cite{SFP}. For the sign of a
+second difference, a positive integral representation is convenient.
+
+\begin{lemma}\label{lem:wedge}
+If \(K\subset\R^3\) is an intersection of at most two closed affine
+half-spaces, \(W_K\) is convex on \(\R\).
+\end{lemma}
+
+\begin{proof}
+Two nonconstant inequalities can be written \(n_1\cdot x\ge a\) and
+\(n_2\cdot x\ge b\) for unit inward normals with angle
+\(\alpha\in[0,\pi]\). Rotate coordinates to put the normals in the
+horizontal plane. Denote the resulting volume by \(W_\alpha(s)\).
+For \(0<\beta<\pi\) define
+\[
+ T(\beta)=\frac{a^2+b^2-2ab\cos\beta}{\sin^2\beta}.
+\]
+We will prove
+\begin{equation}\label{eq:wedge}
+ W_\alpha(s)=W_\pi(s)+\frac{2}{3}
+      \int_\alpha^\pi\pos{s-T(\beta)}^{3/2}\,d\beta .
+\end{equation}
+The values of the integrand at \(0,\pi\) are immaterial. For opposite
+normals,
+\[
+ W_\pi(s)=\pi\int_{[a,-b]}\pos{s-z^2}\,dz,
+\]
+with integral zero if \(a>-b\). Thus both terms in \eqref{eq:wedge}
+are convex in \(s\). For at most one inequality the same slice formula
+applies with a half-line or the whole line. Constant inequalities either
+leave the region unchanged or make it empty.
+
+Fix a horizontal circle of radius \(\rho>0\) about the vertical axis.
+Each constraint cuts an arc centered in the direction of its normal.
+When \(|a|,|b|<\rho\), let their half-widths be
+\(u=\arccos(a/\rho)\) and \(v=\arccos(b/\rho)\). Write
+\(m=u+v\), \(n=|u-v|\), and \(f(t)=(m-t)_+-(n-t)_+\) for \(t\ge0\).
+On the real line \(f(t)\) is the overlap length of two intervals with
+these half-widths and center separation \(t\). On the circle, counting
+the two possible translates, the angular overlap at separation
+\(\alpha\in[0,\pi]\) is
+\[
+ L_\rho(\alpha)=f(\alpha)+f(2\pi-\alpha).
+\]
+Indeed, with the first arc represented on \([-u,u]\), the second arc
+can meet it in positive length only from centers \(\alpha\) and
+\(\alpha-2\pi\). Since \(n\le\min(m,2\pi-m)\), the piecewise-linear
+formula gives
+\begin{equation}\label{eq:angle}
+ L_\rho(\alpha)-L_\rho(\pi)=
+    \int_\alpha^\pi
+    \mathbf{1}_{\{n<\beta<\min(m,2\pi-m)\}}\,d\beta .
+\end{equation}
+Taking cosines, the condition under the integral is
+\[
+ ab-\sqrt{\rho^2-a^2}\sqrt{\rho^2-b^2}
+  <\rho^2\cos\beta<
+ ab+\sqrt{\rho^2-a^2}\sqrt{\rho^2-b^2}.
+\]
+Squaring the equivalent absolute-value inequality and canceling gives
+\(\rho^2>T(\beta)\). If either arc is empty or a full circle the
+overlap is constant in \(\alpha\); the same indicator formula holds
+because \(T(\beta)\ge\max(a^2,b^2)\). This last bound follows from
+\(T=b^2+(b\cos\beta-a)^2/\sin^2\beta\) and its symmetric counterpart.
+The exceptional radii at which an arc degenerates are null for radial
+integration.
+
+For \(s>0\) the ball gives each horizontal radius \(\rho\le\sqrt s\)
+a vertical height \(2\sqrt{s-\rho^2}\). Multiply \eqref{eq:angle} by
+\(\rho\) times this height and integrate. Tonelli's theorem applies
+to the nonnegative indicator integrand. For each \(\beta\) the inner
+integral, interpreted as zero when \(T(\beta)\ge s\), is
+\[
+ \int_{\sqrt{T(\beta)}}^{\sqrt s}2\rho\sqrt{s-\rho^2}\,d\rho
+   =\tfrac23\pos{s-T(\beta)}^{3/2}.
+\]
+This proves \eqref{eq:wedge}, which also holds for \(s\le0\).
+\end{proof}
+
+\begin{lemma}\label{lem:wall}
+If \(m\ge3\) and \(K\subset\R^m\) is cut out by at most \(m-1\)
+closed affine half-spaces, then \(W_K\) is convex. The same holds for
+a ball centered at any fixed point.
+\end{lemma}
+\begin{proof}
+Translate the center to the origin. Set aside at most two of the
+inequalities so that at most \(m-3\) remain. Take a three-dimensional
+linear space \(E\) orthogonal to all the remaining normals. On a fiber
+\(y+E\), \(y\in E^\perp\), the remaining inequalities are constant.
+The fiber is empty or is cut out by the two inequalities set aside.
+Its volume inside the ball is a function from Lemma~\ref{lem:wedge}
+evaluated at \(s-\lVert y\rVert^2\). Integrating the convexity inequality
+over \(E^\perp\) proves the claim.
+\end{proof}
+
+\section{A comparison of second differences}
+We now prove Theorem~\ref{th:main}. For \(N=1\) both quantities are
+translation invariant. Suppose \(N\ge2\) and first take positive radii.
+Let \(G_p,G_q\) be the Gram matrices of the \(N-1\) differences from an
+anchor in each configuration. For \(\varepsilon>0\) set
+\[
+ G_\varepsilon(t)=(1-t)G_p+tG_q+\varepsilon I,\qquad 0\le t\le1 .
+\]
+This matrix is positive definite throughout the closed interval. A
+Cholesky factor \(R(t)\) satisfying \(R(t)^\mathsf{T}R(t)=G_\varepsilon(t)\)
+varies smoothly since all pivots are positive. Use its columns and an
+anchored zero as centers in \(\R^{N-1}\subset\R^D\), where \(D=d+4\).
+The regularization adds \(\varepsilon\) to squared distances from the
+anchor and \(2\varepsilon\) to squared distances between distinct
+nonanchor labels. These increments are independent of time. Every
+pairwise distance is therefore nondecreasing, and the centers are
+affinely independent even if some original centers coincide. The
+endpoints of this motion will tend to the prescribed distance data as
+\(\varepsilon\downarrow0\).
+
+For \(\sigma\ge0\) replace each radius by \(\sqrt{r_i^2+\sigma}\).
+Write \(\cupvol(t,\sigma)\) and \(\capvol(t,\sigma)\) for the
+resulting union and intersection volumes in \(\R^D\). On every
+closed subinterval of \((0,1)\), the motion is smooth and the
+centers pairwise distinct. The Csik\'os first variation \cite{Csi},
+in its union and intersection forms \cite[Theorem~2]{BC}, reads
+\begin{align}
+ \partial_t\cupvol(t,\sigma)&=\sum_{i<j}d'_{ij}(t)
+      W^{\rm near}_{ij}(t,\sigma),\label{eq:flux}\\
+ -\partial_t\capvol(t,\sigma)&=\sum_{i<j}d'_{ij}(t)
+      W^{\rm far}_{ij}(t,\sigma).\notag
+\end{align}
+Both \(W\)'s measure \((D-1)\)-dimensional volumes. To describe the
+near wall, put \(\pi_i(x)=\lVert x-c_i(t)\rVert^2-r_i^2\) and take the
+hyperplane \(H_{ij}=\{\pi_i=\pi_j\}\). In this hyperplane impose
+\(\pi_i\le\pi_k\) for each \(k\ne i,j\), and clip by
+\(\pi_i\le\sigma\). For the far wall reverse all the comparisons with the
+other sites, retaining the same clipping inequality. Subtracting a
+common \(\sigma\) from the powers preserves their order. Affine
+independence guarantees that the comparison normals restricted to
+\(H_{ij}\) are linearly independent: a dependence of the restrictions
+would make a linear combination of \(c_k-c_i\), \(k\ne i,j\), a
+multiple of \(c_j-c_i\). Thus the weak comparisons describe the closure
+of the genuine common face. Clipping with a ball at tangency can
+contribute zero wall volume.
+
+For fixed \(t\) the clip is a ball in \(H_{ij}\) centered at the
+orthogonal projection of \(c_i(t)\); its squared radius is
+\(\sigma+r_i^2-\operatorname{dist}(c_i(t),H_{ij})^2\). Each wall
+in \eqref{eq:flux} consequently has the form in Lemma~\ref{lem:wall}
+up to a constant shift of its argument. The count needed there is
+\[
+ m=D-1=d+3,\qquad N-2\le d+2=m-1 .
+\]
+For \(h>0\) put \(\Delta_h^2F(t)=F(t,2h)-2F(t,h)+F(t,0)\). Apply
+\eqref{eq:flux} at these three fixed shifts. Convexity of every wall
+and nonnegativity of each speed \(d'_{ij}\) give
+\[
+ \frac{d}{dt}\Delta_h^2\cupvol(t)\ge0,\qquad
+ \frac{d}{dt}\Delta_h^2\capvol(t)\le0 .
+\]
+The mean-value theorem compares any two interior times. Continuity of the
+volumes extends both comparisons to \(t=0,1\).
+
+\section{Return to the endpoint dimension}
+First remove the Gram regularization at each fixed \(h>0\).
+At either endpoint the columns of \((G_b+\varepsilon I)^{1/2}\) and
+an anchored zero give a congruent configuration: the labeled squared
+distances agree, so an ambient isometry maps one to the other. The
+positive semidefinite square root is continuous up to \(\varepsilon=0\).
+The limiting centers are congruent to the original centers of \(b\)
+embedded in \(\R^D\). At each of the three fixed squared-radius shifts,
+the finite union and intersection volumes converge by dominated
+convergence off the finitely many limiting spheres, inside a common
+bounded ball. This proves the endpoint comparisons for the unregularized
+configurations at each \(h\), before dividing by \(h^2\).
+
+At an endpoint \(b\), use a rigid motion to place its centers in
+\(\R^d\times\{0\}\subset\R^{d+4}\). Write \(M_b(x)\) for the maximum
+over \(i\) of \(r_i^2-\lVert x-b_i\rVert^2\) in the union case and its
+minimum in the intersection case. At fixed \(x\in\R^d\), the nonempty
+normal sections are four-balls with a common center. The fiber of the
+union or intersection has volume
+\(\kappa_4\pos{M_b(x)+\sigma}^{2}\), where \(\kappa_4=\pi^2/2\).
+For every real \(u\),
+\[
+ \frac{\pos{u+2h}^2-2\pos{u+h}^2+(u)_+^2}{h^2}
+ \ \longrightarrow\ 2\mathbf{1}_{\{u\ge0\}}
+ \quad (h\downarrow0).
+\]
+The quotient belongs to \([0,2]\), because the first derivative of
+\(u\mapsto(u)_+^2\) is nondecreasing and 2-Lipschitz. For \(0<h\le1\)
+its spatial support is contained in the fixed union of balls of squared
+radii \(r_i^2+2\). Fubini's theorem and dominated convergence show that
+\(h^{-2}\Delta_h^2 F\) tends at each endpoint to
+\(\pi^2\vol_d\{x:M_b(x)\ge0\}\). The two endpoint comparisons yield
+Theorem~\ref{th:main} for positive radii. For radii that can vanish,
+apply this result to \(r_i+1/(k+1)\), \(k\ge0\), and let
+\(k\to\infty\). The balls decrease to closed balls of radii \(r_i\).
+Their common intersections do likewise, and finiteness of the label set
+gives the same conclusion for their unions. Continuity from above
+applies because the unions at \(k=0\) have finite volume.
+This completes the proof.\hfill\(\square\)
+
+\section*{Formal verification}
+The accompanying Lean~4.19.0 development proves the statement of
+Theorem~\ref{th:main} for the standard Euclidean Lebesgue measure.
+In \texttt{DPlusFour.lean}, the declaration
+\texttt{volume\_d\_plus\_four} takes a pairwise
+distance comparison and nonnegative radii as inputs.
+The code also gives the four-dimensional eight-ball specialization.
+\texttt{WallTheorem.lean} proves clipped-ball convexity, including
+affine offsets, degeneracies and both signs of the power-cell comparisons.
+
+The formal proof of the first variation works in the general position
+ensured by the Gram regularization. In coordinates centered at each
+site the ball stays fixed and its power cell is clipped by moving
+affine half-spaces. At a reference time, slice along the normal of one
+face. Outside the other cutting planes and the sphere rim, the clipped
+indicator is locally constant on the moving slice. Those exceptional
+sets have zero wall measure. Fubini's theorem and dominated convergence
+give the integral of the normal speed over the clipped face. Changing
+one cut at a time gives the derivative of the whole cell. Pairing the
+two contributions from a common wall cancels the terms involving the
+rotation of the normal and leaves the derivative of the center distance.
+Reversing the active inequality gives the far-cell sign.
+The declaration \texttt{csikos\_power\_variation}
+records this identity, with each ordered pair given half weight.
+The Lean sources, dependency versions and replay command accompany the preprint.
+
+\paragraph{Author contributions and use of AI.}
+Peiwei Wu and Qian Peng jointly directed the study, selected the
+four-dimensional eight-ball question and its generalization, and
+specified the scope of the volume comparisons and their formal
+verification. They used OpenAI Codex to search the literature,
+develop the reductions and proofs, implement and test the Lean
+formalization, and draft and edit the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{B2008} K.~Bezdek, From the Kneser--Poulsen conjecture to
+ball-polyhedra, \emph{European J. Combin.} \textbf{29} (2008), 1820--1830.
+\href{https://doi.org/10.1016/j.ejc.2008.01.011}{doi:10.1016/j.ejc.2008.01.011}.
+\bibitem{BC} K.~Bezdek and R.~Connelly, Pushing disks apart---the
+Kneser--Poulsen conjecture in the plane, \emph{J. Reine Angew. Math.}
+\textbf{553} (2002), 221--236.
+\href{https://doi.org/10.1515/crll.2002.101}{doi:10.1515/crll.2002.101}.
+\bibitem{BL} K.~Bezdek and Z.~L\'angi, \emph{Volumetric Discrete Geometry},
+CRC Press, 2019, \S3.3, Open Problem~13.
+\href{https://doi.org/10.1201/9780429274572-3}{Chapter DOI}.
+\bibitem{Csi} B.~Csik\'os, On the volume of the union of balls,
+\emph{Discrete Comput. Geom.} \textbf{20} (1998), 449--461.
+\href{https://doi.org/10.1007/PL00009395}{doi:10.1007/PL00009395}.
+\bibitem{G} I.~Gorbovickis, Kneser--Poulsen conjecture for a small
+number of intersections, \emph{Contrib. Discrete Math.} \textbf{9}
+(2014), no.~1, 1--10.
+\href{https://doi.org/10.55016/ojs/cdm.v9i1.62082}{doi:10.55016/ojs/cdm.v9i1.62082}.
+\bibitem{SFP} S.~Strobl, A.~Formella, and T.~P\"oschel, Exact calculation
+of the overlap volume of spheres and mesh elements, \emph{J. Comput. Phys.}
+\textbf{311} (2016), 158--172.
+\href{https://doi.org/10.1016/j.jcp.2016.02.003}{doi:10.1016/j.jcp.2016.02.003}.
+\bibitem{WP} P.~Wu and Q.~Peng, The Kneser--Poulsen volume inequalities
+for seven balls in three dimensions, preprint and formalization (2026).
+\href{https://doi.org/10.5281/zenodo.24622075}{doi:10.5281/zenodo.24622075}.
+\end{thebibliography}
+\end{document}

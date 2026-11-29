@@ -1,4 +1,4 @@
-# Lean verification of the Kneser–Poulsen ball-volume theorem
+# The Kneser–Poulsen volume inequalities for d+4 balls
 
 **Peiwei Wu and Qian Peng** · Preprint and formal proof · 28 November 2026
 

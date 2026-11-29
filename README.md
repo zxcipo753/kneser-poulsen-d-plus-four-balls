@@ -6,7 +6,7 @@ For a finite family of at most **d+4 balls in Euclidean d-space**, with d ≥ 3,
 
 The result covers eight arbitrary balls in four dimensions. Bezdek identified d+4 balls as the next case in 2008. Bezdek and Lángi later stated it as Open Problem 13. [2008 paper, §6](https://arxiv.org/pdf/0903.4846#page=6) · [2019 monograph](https://doi.org/10.1201/9780429274572-3)
 
-[Read on Hexagon](https://hexagonmath.org/2611.01327v1) · [Archived version on Zenodo](https://doi.org/10.5281/zenodo.24623358) · [Repository PDF](DPlusFourBalls.pdf) · [LaTeX source](DPlusFourBalls.tex) · [Main Lean theorem](DPlusFour.lean) · [Verification record](verification.txt) · [Prior-art search](prior-art.md)
+[Read on Hexagon](https://hexagonmath.org/2611.01327v1) · [Hexagon PDF](https://hexagonmath.org/pdf/2611.01327v1) · [Archived version on Zenodo](https://doi.org/10.5281/zenodo.24623358) · [Repository PDF](DPlusFourBalls.pdf) · [LaTeX source](DPlusFourBalls.tex) · [Main Lean theorem](DPlusFour.lean) · [Verification record](verification.txt) · [Prior-art search](prior-art.md)
 
 ## Formal proof
 

@@ -35,3 +35,7 @@ Peiwei Wu 和 Qian Peng 证明了任意维数 d ≥ 3、至多 d+4 个欧氏球�
 ## Author contributions and use of AI
 
 Peiwei Wu and Qian Peng jointly directed the study, selected the four-dimensional eight-ball question and its generalization, and specified the scope of the volume comparisons and their formal verification. They used OpenAI Codex to search the literature, develop the reductions and proofs, implement and test the Lean formalization, and draft and edit the manuscript.
+
+## Further work on expansive motions
+
+The [pairwise slack note](https://github.com/PEIWEIWU-AYS/peiweiwu-ays.github.io/tree/codex/research-archives/highdim-independent) gives a sufficient criterion for expansions in which individual distance increases cover the distortion of a low-dimensional projection. The [three-dimensional eight-ball note](https://github.com/PEIWEIWU-AYS/peiweiwu-ays.github.io/tree/codex/research-archives/eight-ball-local-descent) rules out local minima in two specified theta-graph branches. The eight-ball question for arbitrary placements remains open in these notes.

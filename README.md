@@ -2,7 +2,7 @@
 
 **Peiwei Wu and Qian Peng** · Revised preprint · 4 December 2026
 
-[Revised manuscript (PDF)](DPlusFourBalls.pdf) · [LaTeX](DPlusFourBalls.tex) · [Bibliography](reference.bib) · [First version on Zenodo](https://doi.org/10.5281/zenodo.24623358)
+**[Cite the revised preprint on Zenodo](https://doi.org/10.5281/zenodo.24788523)** · [Revised manuscript (PDF)](DPlusFourBalls.pdf) · [LaTeX](DPlusFourBalls.tex) · [Bibliography](reference.bib) · [First version on Zenodo](https://doi.org/10.5281/zenodo.24623358)
 
 In Euclidean dimension **d ≥ 3**, expanding the distances between the centers of at most **d+4 balls** weakly increases their union volume and weakly decreases their common intersection volume. Each ball keeps its own radius, which may be zero. Theorem 1 answers Open Problem 13 of Bezdek and Lángi. [Problem statement](https://doi.org/10.1201/9780429274572-3)
 

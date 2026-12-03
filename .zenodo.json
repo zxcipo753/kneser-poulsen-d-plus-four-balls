@@ -5,13 +5,16 @@
   "creators": [
     {
       "name": "Wu, Peiwei",
-      "orcid": "0009-0008-3096-1669"
+      "orcid": "0009-0008-3096-1669",
+      "affiliation": "Shandong Medical and Pharmaceutical University"
     },
     {
-      "name": "Peng, Qian"
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliation": "The University of Melbourne"
     }
   ],
-  "description": "<p>For every d ≥ 3, every expansion of the centers of 1 ≤ N ≤ d+4 Euclidean balls weakly increases the volume of their union and weakly decreases the volume of their common intersection. The radii are fixed individually and can be unequal or zero. This resolves the d+4 case identified by Bezdek and stated as Open Problem 13 by Bezdek and Lángi. In particular, it covers eight arbitrary balls in four dimensions. A positive integral formula for the volume of a three-ball clipped by two affine half-spaces yields convexity in the squared radius. A finite difference of the near and far Csikós formulas in four extra dimensions gives the two endpoint inequalities. The archived source includes the preprint, its LaTeX source and the complete Lean 4.19 proof with pinned dependencies.</p><p><strong>Author contributions and use of AI.</strong> Peiwei Wu and Qian Peng jointly directed the study, selected the four-dimensional eight-ball question and its generalization, and specified the scope of the volume comparisons and their formal verification. They used OpenAI Codex to search the literature, develop the reductions and proofs, implement and test the Lean formalization, and draft and edit the manuscript.</p>",
+  "description": "<p>For at most d+4 Euclidean balls in dimension d ≥ 3 and arbitrary fixed radii, every expansion of the centers weakly increases the volume of the union and weakly decreases the volume of the common intersection. For an arbitrary finite family in the same dimensions, the union inequality holds whenever each pairwise intersection in the initial configuration meets at most d+2 other balls. The analytic proof combines clipped-ball convexity with Gorbovickis’s dimension reduction and strengthens his d+1 bound. The accompanying Lean 4 sources and archived verification log cover Theorem 1. The proof of Theorem 2 is in Section 5 of the manuscript.</p><p><strong>Author contributions and use of AI.</strong> Peiwei Wu and Qian Peng selected the eight-ball problem in four dimensions following their work on seven balls, and directed the study of both volume inequalities for arbitrary radii. They used OpenAI Codex to investigate the higher-dimensional lift, develop the clipped-ball convexity argument, search the literature, implement and test the Lean formalization, and draft and revise the manuscript.</p>",
   "keywords": [
     "Kneser–Poulsen conjecture",
     "Euclidean balls",
@@ -26,7 +29,7 @@
   ],
   "access_right": "open",
   "license": "cc-by-4.0",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "language": "eng",
   "related_identifiers": [
     {
@@ -48,6 +51,22 @@
       "identifier": "10.5281/zenodo.24622075",
       "relation": "cites",
       "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s10711-012-9718-0",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.55016/ojs/cdm.v9i1.62082",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/zxcipo753/kneser-poulsen-d-plus-four-balls",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
     }
-  ]
+  ],
+  "publication_date": "2026-12-04"
 }

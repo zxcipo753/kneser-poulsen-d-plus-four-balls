@@ -1,12 +1,14 @@
 # The Kneser–Poulsen volume inequalities for d+4 balls
 
-**Peiwei Wu and Qian Peng** · Preprint and formal proof · 28 November 2026
+**Peiwei Wu and Qian Peng** · Revised preprint · 4 December 2026
 
-For a finite family of at most **d+4 balls in Euclidean d-space**, with d ≥ 3, expanding every pairwise center distance weakly increases the volume of the union and weakly decreases the volume of the common intersection. Each ball keeps its own radius. Radii may vanish and centers may coincide.
+[Revised manuscript (PDF)](DPlusFourBalls.pdf) · [LaTeX](DPlusFourBalls.tex) · [Bibliography](reference.bib) · [First version on Zenodo](https://doi.org/10.5281/zenodo.24623358)
 
-The result covers eight arbitrary balls in four dimensions. Bezdek identified d+4 balls as the next case in 2008. Bezdek and Lángi later stated it as Open Problem 13. [2008 paper, §6](https://arxiv.org/pdf/0903.4846#page=6) · [2019 monograph](https://doi.org/10.1201/9780429274572-3)
+In Euclidean dimension **d ≥ 3**, expanding the distances between the centers of at most **d+4 balls** weakly increases their union volume and weakly decreases their common intersection volume. Each ball keeps its own radius, which may be zero. Theorem 1 answers Open Problem 13 of Bezdek and Lángi. [Problem statement](https://doi.org/10.1201/9780429274572-3)
 
-[Read on Hexagon](https://hexagonmath.org/2611.01327v1) · [Hexagon PDF](https://hexagonmath.org/pdf/2611.01327v1) · [Archived version on Zenodo](https://doi.org/10.5281/zenodo.24623358) · [Repository PDF](DPlusFourBalls.pdf) · [LaTeX source](DPlusFourBalls.tex) · [Main Lean theorem](DPlusFour.lean) · [Verification record](verification.txt) · [Prior-art search](prior-art.md)
+**Theorem 2** allows an arbitrary number of balls. The union comparison holds if each pairwise intersection in the initial configuration meets at most **d+2 other balls**. Igors Gorbovickis suggested this extension of his **d+1** bound. Section 5 gives the analytic proof. The Lean archive verifies Theorem 1. [Higher-dimensional derivative method](https://arxiv.org/abs/1006.0531) · [Previous local intersection bound](https://doi.org/10.55016/ojs/cdm.v9i1.62082)
+
+The first public version and its verification record are preserved in the [original repository](https://github.com/PEIWEIWU-AYS/kneser-poulsen-d-plus-four-balls/releases/tag/v1.0.0) and [Zenodo archive](https://doi.org/10.5281/zenodo.24623358). Earlier manuscript versions are available on [arXiv](https://arxiv.org/abs/2612.00056v1) and [Hexagon](https://hexagonmath.org/2611.01327v1).
 
 ## Formal proof
 
@@ -28,13 +30,9 @@ python3 replay.py
 
 The replay uses a fresh build directory, checks the pinned dependencies, reports the axioms of the exported declarations, and checks project proofs again with Lean’s kernel replay facility. For an existing mathlib checkout at the pinned revision, supply `--mathlib /path/to/mathlib4`. A standard Lake build is also available with `lake build`.
 
-## 作者与结果
-
-Peiwei Wu 和 Qian Peng 证明了任意维数 d ≥ 3、至多 d+4 个欧氏球的并集与公共交集体积不等式，包括四维任意八球。球心可以重合，每个球可以有自己的半径。代码给出了截球凸性、证明所需的 Csikós 变分公式和端点降维的完整证明。
-
 ## Author contributions and use of AI
 
-Peiwei Wu and Qian Peng jointly directed the study, selected the four-dimensional eight-ball question and its generalization, and specified the scope of the volume comparisons and their formal verification. They used OpenAI Codex to search the literature, develop the reductions and proofs, implement and test the Lean formalization, and draft and edit the manuscript.
+Peiwei Wu and Qian Peng selected the eight-ball problem in four dimensions following their work on seven balls, and directed the study of both volume inequalities for arbitrary radii. They used OpenAI Codex to investigate the higher-dimensional lift, develop the clipped-ball convexity argument, search the literature, implement and test the Lean formalization, and draft and revise the manuscript.
 
 ## Further work on expansive motions
 

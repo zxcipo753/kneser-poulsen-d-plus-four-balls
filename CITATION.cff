@@ -8,13 +8,14 @@ authors:
     orcid: "https://orcid.org/0009-0008-3096-1669"
   - family-names: Peng
     given-names: Qian
+    orcid: "https://orcid.org/0009-0009-2486-2485"
 contact:
   - family-names: Peng
     given-names: Qian
-version: "1.0.0"
-date-released: 2026-11-28
+version: "2.0.0"
+date-released: 2026-12-04
 license: CC-BY-4.0
-repository-code: "https://github.com/PEIWEIWU-AYS/kneser-poulsen-d-plus-four-balls"
+repository-code: "https://github.com/zxcipo753/kneser-poulsen-d-plus-four-balls"
 preferred-citation:
   type: unpublished
   title: "The Kneser–Poulsen volume inequalities for d+4 balls"
@@ -24,4 +25,5 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0008-3096-1669"
     - family-names: Peng
       given-names: Qian
+      orcid: "https://orcid.org/0009-0009-2486-2485"
   year: 2026

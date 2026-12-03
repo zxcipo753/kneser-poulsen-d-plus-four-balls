@@ -2,38 +2,56 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
 \usepackage[margin=1.05in]{geometry}
+\usepackage{tikz}
 \usepackage[hidelinks]{hyperref}
+\definecolor{cutblue}{RGB}{42,91,133}
+\definecolor{cutorange}{RGB}{169,105,47}
+\definecolor{wallgreen}{RGB}{36,112,99}
 \hypersetup{pdftitle={The Kneser--Poulsen volume inequalities for d+4 balls},
-  pdfauthor={Peiwei Wu and Qian Peng},pdfkeywords={Kneser--Poulsen conjecture, ball intersection, ball union, spherical wedge, power diagram}}
+  pdfauthor={Peiwei Wu and Qian Peng},pdfkeywords={Kneser--Poulsen conjecture, expansive motions, unions and intersections of balls, power diagrams}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\vol}{\operatorname{vol}}
 \newcommand{\cupvol}{F^{\cup}}
 \newcommand{\capvol}{F^{\cap}}
 \newcommand{\pos}[1]{\left(#1\right)_{+}}
 \title{The Kneser--Poulsen volume inequalities\\ for \(d+4\) balls}
-\author{Peiwei Wu \and Qian Peng}
-\date{28 November 2026}
+\author{Peiwei Wu\thanks{Shandong Medical and Pharmaceutical University, Shandong, China. Email: \href{mailto:peiweiwu39@gmail.com}{\texttt{peiweiwu39@gmail.com}}.}
+\and Qian Peng\thanks{Corresponding author. The University of Melbourne, Melbourne, Australia.\newline Email: \href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}.}}
+\date{4 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 We prove that for at most \(d+4\) balls in Euclidean \(d\)-space, \(d\ge3\),
 every expansion of the centers weakly increases the volume of the union and
-weakly decreases the volume of the common intersection. The radii may differ.
-This answers Open Problem 13 of Bezdek and L\'angi and includes the case of
-eight balls in four dimensions. We show that the volume of a three-ball cut
-by two affine half-spaces is convex in its squared radius. A circular-arc
-overlap formula expresses this volume as a positive mixture of convex
-functions. Slicing gives the same convexity for the walls in a
-\((d+4)\)-dimensional power diagram. A second finite difference of the
-Csik\'os variation formula then recovers the two \(d\)-dimensional
-volume comparisons. The complete theorem is formally verified in Lean~4.
+weakly decreases the volume of the common intersection. The result holds for
+balls of arbitrary radii and answers Open Problem~13 of Bezdek and L\'angi.
+Combining our geometric convexity lemma with the higher-dimensional
+derivative method of Gorbovickis, we also strengthen his local intersection
+theorem for arbitrarily many balls: in every dimension \(d\ge3\), the union
+volume inequality holds whenever every pairwise intersection in the initial
+configuration meets at most \(d+2\) other balls.
 \end{abstract}
 
-\section{The comparison}
+\noindent\textbf{2020 Mathematics Subject Classification.} Primary 52A38; Secondary 52A40.\\
+\textbf{Keywords.} Kneser--Poulsen conjecture, expansive motions, unions and intersections of balls, power diagrams.
+
+\section{Introduction}
+The Kneser--Poulsen conjecture has its origins in two independent
+questions posed by Poulsen in 1954~\cite{Poulsen} and Kneser in
+1955~\cite{Kneser}. In its original form, the conjecture asserts that
+the volume of the union of finitely many congruent balls in Euclidean
+space cannot decrease under a rearrangement that does not decrease
+any of the pairwise distances between their centers. A closely related
+conjecture asserts that the volume of their common intersection
+cannot increase under such a rearrangement. Both conjectures are
+now commonly formulated for balls of arbitrary radii.
+
 Write \(B_d(x,r)\) for the closed Euclidean ball of radius \(r\). Given a
-finite, nonempty labeled configuration \(x=(x_i)\) and
+finite, nonempty labeled configuration \(x=(x_i)_{i=1}^N\) in \(\R^d\) and
 \(r=(r_i)\in[0,\infty)^N\), put
 \[
  U_d(x,r)=\vol_d\!\left(\bigcup_{i=1}^N B_d(x_i,r_i)\right),
@@ -43,6 +61,104 @@ finite, nonempty labeled configuration \(x=(x_i)\) and
 We call \(q\) an expansion of \(p\) if \(\lVert p_i-p_j\rVert\le
 \lVert q_i-q_j\rVert\) for all \(i,j\).
 
+The Kneser--Poulsen conjecture, in its general form,
+asserts that for every expansion \(p\to q\) in \(\R^d\)
+and every choice of radii \(r\),
+\[
+    U_d(p,r)\le U_d(q,r),
+    \qquad
+    I_d(p,r)\ge I_d(q,r).
+\]
+Despite their intuitive geometric nature, these inequalities
+remain open in general for \(d\ge 3\).
+
+An important distinction in the study of the conjecture is that
+between an expansion and a continuous expansive motion.
+Although the distance inequalities compare two configurations
+of points, they do not in general guarantee the existence of
+a continuous motion between the configurations in the original
+ambient space during which every pairwise distance is
+nondecreasing. In 1998, Csik\'os~\cite{Csi} established a
+variation formula for the volume of a union of balls in terms
+of the velocities of the pairwise distances and the geometry
+of the associated power diagram; he subsequently extended this
+framework to general Boolean combinations of balls in spaces of
+constant curvature and to curved-face polytopes via a
+Schl\"afli-type formula~\cite{Csi01,Csi06}. Together with the
+intersection variation formula (see~\cite{Csi01} and
+\cite[Theorem~2]{BC}), this yields both inequalities whenever the
+two configurations are joined by a continuous expansive motion.
+
+For configurations with a small number of balls, Gromov
+proved in 1987 that the intersection inequality holds for
+\(N\le d+1\)~\cite{Gromov}. A major breakthrough was obtained
+by Bezdek and Connelly~\cite{BC}, who proved both conjectures
+in the plane for an arbitrary number of disks. Their approach
+uses continuous expansive motions in a higher-dimensional
+Euclidean space and recovers the desired volume comparisons
+in the original dimension. As another consequence of their
+method, they established both inequalities in arbitrary
+dimension whenever \(N\le d+3\).
+
+The case \(N=d+4\) was subsequently singled out by
+Bezdek~\cite[\S6]{B2008} as the next step in the study
+of the conjecture for a small number of balls.
+It was later included as Open Problem~13 in the monograph
+of Bezdek and L\'angi~\cite[\S3.3 and Open Problem~13, p.~261]{BL}.
+In his work on congruent balls of large radius, Gorbovickis recovered
+\(d\)-dimensional volumes from \((d+2k)\)-dimensional volumes by
+differentiating \(k\) times with respect to the squared radius
+\cite[Lemma~4.3 and the proof of Theorem~1.8]{Gor13}.
+Using a related higher-dimensional derivative reduction,
+Gorbovickis~\cite[Theorem~1.3]{G} obtained a result for configurations
+with an arbitrary number of balls under a restriction
+on their local intersection patterns: he proved the union inequality
+provided that the intersection of any two balls in the initial
+configuration meets at most \(d+1\) other balls.
+This condition is automatically satisfied when
+\(N\le d+3\), but need not hold when \(N=d+4\).
+
+The conjecture has also motivated several other directions
+in discrete and convex geometry. These include extensions
+to spherical and hyperbolic spaces~\cite{BC04,Csi01,Gor18},
+inequalities for perimeters and intrinsic volumes~\cite{BCC06},
+and the study of special classes of contractions.
+For instance, Bezdek and Nasz\'odi~\cite{BN}
+established several Kneser--Poulsen-type inequalities
+for uniform and strong contractions, and Gorbovickis~\cite{Gor18}
+developed central-set methods for spherical and hyperbolic disks.
+The study of intersections of balls has also led to the theory of
+ball-polyhedra and ball-bodies. We refer the reader to
+the recent survey of Bezdek, L\'angi and Nasz\'odi~\cite{BLN}
+for an account of these developments.
+
+The conjecture also has a functional formulation. In their work on
+weighted Kneser--Poulsen inequalities, Bezdek and Connelly~\cite{BCWeighted}
+related volume comparisons for Boolean combinations of balls to
+integral inequalities for functions constructed by taking maxima and
+minima of radially decreasing functions. In particular, a comparison
+of the volumes of unions of balls for all common radii implies the
+corresponding integral comparison for the maximum of Gaussian kernels
+centered at the same points, by the layer-cake formula. This connects
+the geometric problem to inequalities for radial kernels.
+
+More recently, Aishwarya, Alam, Li, Myroshnychenko and
+Zatarain-Vera~\cite{AALMZ} initiated an information-theoretic
+approach to the conjecture. Aishwarya and Li~\cite{AL25}
+subsequently established its entropic counterpart through
+the study of R\'enyi entropy under Gaussian convolution.
+Their further work~\cite{AL26} studies the persistence of internal
+energy inequalities under heat flow and relates these inequalities
+to volume comparisons for tubular neighborhoods.
+
+Among the various directions of research on the
+Kneser--Poulsen conjecture, a fundamental question is
+whether the restriction on the number of balls in the
+theorem of Bezdek and Connelly can be relaxed without
+imposing additional geometric assumptions on the
+configurations. Our first main result settles the \(N=d+4\) case
+of both volume inequalities in every dimension \(d\ge3\).
+
 \begin{theorem}\label{th:main}
 Let \(d\ge3\) and \(1\le N\le d+4\). For every expansion \(p\to q\)
 in \(\R^d\) and every \(r\in[0,\infty)^N\),
@@ -51,28 +167,206 @@ in \(\R^d\) and every \(r\in[0,\infty)^N\),
 \]
 \end{theorem}
 
-Bezdek and Connelly proved both comparisons for \(N\le d+3\)
-\cite[Corollary~4]{BC}. Bezdek singled out \(N=d+4\) as the next case in 2008 \cite[\S6]{B2008}. Bezdek and L\'angi asked for \(N=d+4\) in each
-\(d\ge3\) \cite[\S3.3, Open Problem~13]{BL}. Gorbovickis proved the
-union inequality for larger configurations under a hypothesis limiting
-the number of other balls meeting any pair intersection in the initial
-configuration \cite[Theorem~2.2]{G}. His argument uses higher
-derivatives in a common shift of the squared radii. For \(N=d+4\),
-all \(d+2\) other balls can meet a given pair intersection. Our earlier
-seven-ball proof \cite{WP} obtained the \(d=3\) case by constructing a
-five-dimensional motion. Here we use four extra dimensions and compare
-second differences. The geometric input is a squared-radius convexity
-property of volumes of clipped power-diagram walls.
+Theorem~\ref{th:main} holds without any additional assumptions on the
+radii or the intersection patterns of the balls. In particular, it
+extends our earlier result for seven balls in three
+dimensions~\cite{WP} to arbitrary dimensions and includes the case of
+eight balls in four dimensions.
 
-\section{Two cuts of a three-ball}
-For a measurable set \(K\subset\R^m\), write
+The key geometric ingredient in the proof of Theorem~\ref{th:main} is a
+convexity property for the volume of a ball clipped by affine
+half-spaces as a function of its squared radius
+(Lemma~\ref{lem:wall}). Combining Lemma~\ref{lem:wall} with the
+higher-dimensional derivative reduction in~\cite[Corollary~4.2]{G} also
+strengthens~\cite[Theorem~1.3]{G} from \(d+1\) to \(d+2\), with no
+restriction on the total number of balls.
+
+\begin{theorem}\label{th:local}
+Let \(d\ge3\) and \(N\ge1\). Let \(p\to q\) be an expansion in \(\R^d\)
+and let \(r\in[0,\infty)^N\). Suppose that for every pair of distinct
+indices \(i,j\in\{1,\dots,N\}\), the intersection
+\(B_d(p_i,r_i)\cap B_d(p_j,r_j)\) meets at most \(d+2\) other balls
+\(B_d(p_\ell,r_\ell)\) (\(\ell\ne i,j\)). Then
 \[
- W_K(s)=\vol_m\{x\in K:\lVert x\rVert^2\le s\},\qquad s\in\R.
+ U_d(p,r)\le U_d(q,r).
 \]
-This definition gives zero for negative \(s\). Put \(t_+=\max(t,0)\).
-Exact formulas for volumes of spherical wedges also occur in
-sphere--mesh intersection algorithms \cite{SFP}. For the sign of a
-second difference, a positive integral representation is convenient.
+\end{theorem}
+
+Theorem~\ref{th:local} simultaneously generalizes the union half of
+Theorem~\ref{th:main} and~\cite[Theorem~1.3]{G}. As explained in
+Remark~\ref{rem:local-cap}, the corresponding intersection inequality
+\(I_d(p,r)\ge I_d(q,r)\) also holds under the hypothesis of
+Theorem~\ref{th:local}, but reduces immediately to Kirszbraun's
+theorem~\cite{Kir34} and Theorem~\ref{th:main}.
+
+\subsection*{Organization}
+
+In Section~\ref{sec:overview}, we give an overview of
+the proof and explain the relationship between the
+dimensional lifting argument and the geometry of
+clipped balls. Section~\ref{sec:convexity} establishes
+the required convexity property, first in three
+dimensions and then in higher dimensions by slicing.
+In Section~\ref{sec:proof}, we combine this geometric
+inequality with the variation formulas for ball
+volumes to prove Theorem~\ref{th:main}.
+Finally, in Section~\ref{sec:local}, we combine
+Lemma~\ref{lem:wall} with the slicing reduction of~\cite{G}
+and higher-order forward differences to prove Theorem~\ref{th:local}.
+
+\section{Proof setup and overview}\label{sec:overview}
+
+Our proof builds on the dimensional lifting approach
+of Bezdek and Connelly~\cite{BC} and the use of
+higher-order derivatives with respect to the squared
+radii in the work of Gorbovickis~\cite{Gor13,G}.
+The main new ingredient here is a geometric convexity
+inequality for a ball intersected with affine
+half-spaces. We explain below how this inequality
+arises naturally from the original volume comparison
+problem.
+
+\subsection{Dimensional lifting and volume recovery}
+
+A useful feature of Euclidean geometry is that the
+squared distances of a finite configuration can be
+represented by its Gram matrix. Interpolating between
+the Gram matrices of two configurations produces
+a continuous expansive motion in a sufficiently
+large Euclidean space.
+
+For a configuration of \(N\) points, this construction
+requires at most \(N-1\) dimensions. Thus, when
+\(N\le d+3\), one can work in dimension \(d+2\),
+which is compatible with the volume recovery argument
+of Bezdek and Connelly. For \(N=d+4\), however, the
+same construction may require \(d+3\) dimensions.
+We instead work in dimension \(d+4\), so that the
+original dimension can be recovered through a
+second-order operation in the squared-radius parameter.
+
+To see the reason for this choice, consider a
+configuration \(b\) contained in
+\(\R^d\times\{0\}\subset\R^{d+4}\).
+For \(\sigma\ge0\), let \(F_b(\sigma)\) denote the
+volume of either the union or the intersection of
+the balls with squared radii \(r_i^2+\sigma\)
+in \(\R^{d+4}\).
+
+For every \(x\in\R^d\), the sections of these balls
+in the four-dimensional normal fiber above \(x\)
+are concentric. Their union or intersection is
+therefore again a ball, possibly empty.
+Since the volume of a four-dimensional ball of
+squared radius \(s\ge0\) is \(\frac{\pi^2}{2}s^2\),
+the volume in the original dimension can be
+recovered by taking a second difference in \(\sigma\).
+More precisely, we have
+\[
+ \lim_{h\downarrow0}
+ \frac{F_b(2h)-2F_b(h)+F_b(0)}{h^2}
+ =
+ \begin{cases}
+ \pi^2 U_d(b,r), & \text{for the union},\\
+ \pi^2 I_d(b,r), & \text{for the intersection}.
+ \end{cases}
+\]
+We justify this identity in
+Section~\ref{sec:proof}.
+
+Consequently, it suffices to establish the appropriate
+monotonicity of the second differences along the
+continuous expansive motion in \(\R^{d+4}\).
+
+\subsection{Localization to clipped-ball volumes}
+
+The variation formula of Csik\'os expresses the
+derivative of the volume of a union of balls
+as a sum of contributions associated with pairs
+of balls. Each contribution is the product of
+the velocity of the distance between the two
+centers and the volume of the corresponding
+wall in a truncated power diagram. There is
+an analogous formula for intersections, with
+the opposite sign and the corresponding farthest
+power diagram.
+
+A common shift of the squared radii does not
+change the power diagram itself. It only changes
+the ball by which each wall is truncated.
+This observation leads us to consider the function
+\[
+ W_K(s)=\vol_m\{x\in K:\lVert x\rVert^2\le s\},
+ \qquad s\in\R,
+\]
+where \(K\subset\R^m\) is an intersection of
+affine half-spaces.
+In particular, \(W_K(s)=0\) for \(s<0\). We write
+\(t_+=\max(t,0)\) throughout the paper.
+
+Since all pairwise distances are nondecreasing
+along the motion, all the velocity coefficients
+in the variation formula are nonnegative.
+Thus, if the relevant functions \(W_K\) are
+convex in \(s\), their second differences are
+nonnegative, and the required monotonicity
+of the second differences of the total
+volume follows.
+
+\subsection{The low-dimensional geometric mechanism}
+
+The crucial observation is that a wall in a
+\(D\)-dimensional power diagram lies in a
+\((D-1)\)-dimensional affine hyperplane and
+is determined by at most \(N-2\) additional
+half-space constraints.
+
+In our setting, \(D=d+4\), and hence
+\[
+ m=D-1=d+3,
+ \qquad
+ N-2\le m-1.
+\]
+This relation between the dimension and the
+number of constraints allows us to choose a
+family of parallel three-dimensional affine sections,
+on each of which at most two nonconstant
+half-space constraints remain.
+
+This reduces the high-dimensional convexity problem
+to the following three-dimensional geometric question:
+if a ball is cut by two fixed affine planes,
+is the volume of the remaining region convex
+as a function of the squared radius?
+
+The answer is affirmative. The main point is that, by rotating one
+of the bounding planes while keeping its distance from the ball center
+fixed, the volume can be expressed as a parallel-slab contribution
+plus a nonnegative superposition of convex profiles of the form
+\((s-T)_+^{3/2}\). Here \(T\) is a squared distance determined by the
+intersection of the two bounding planes. This is the decomposition
+established in the next section. The same convexity inequality applies
+to both the nearest and the farthest power diagrams, allowing us to
+treat unions and intersections in a single argument. Furthermore, when
+an arbitrary number of balls satisfy the local intersection bound of
+Theorem~\ref{th:local}, working in \(\R^{d+2k}\) and applying \(k-2\)
+forward differences reduces every active wall to dimension \(d+3\) with
+at most \(d+2\) constraints, where the same convexity lemma applies
+directly (Section~\ref{sec:local}).
+
+\section{Convexity of clipped-ball volumes}
+\label{sec:convexity}
+
+\subsection{The three-dimensional case}
+
+We begin with the three-dimensional convexity
+inequality described in Section~\ref{sec:overview}.
+Exact formulas for related clipped-ball volumes
+appear, for example, in the work of Strobl,
+Formella and P\"oschel~\cite{SFP}.
+For our purpose, however, the important point
+is to find a representation in which convexity
+with respect to the squared radius is manifest.
 
 \begin{lemma}\label{lem:wedge}
 If \(K\subset\R^3\) is an intersection of at most two closed affine
@@ -88,7 +382,61 @@ For \(0<\beta<\pi\) define
 \[
  T(\beta)=\frac{a^2+b^2-2ab\cos\beta}{\sin^2\beta}.
 \]
-We will prove
+
+Geometrically, \(T(\beta)\) is the squared distance
+from the origin to the intersection point of
+the two boundary lines in the horizontal plane,
+when the angle between their inward normals
+is \(\beta\).
+Equivalently, it is the squared distance from
+the origin to the line of intersection of the
+two boundary planes in \(\R^3\); see Figure~\ref{fig:arc-overlap}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=2.0, font=\small, >=stealth]
+  \foreach \rad/\shift/\panel in {0.65/0/1,1.05/2.8/2}{
+    \begin{scope}[shift={(\shift,0)}]
+      \pgfmathsetmacro{\ang}{acos(0.55/\rad)}
+      \draw[gray!80, thin] (0,0) circle (\rad);
+      \draw[gray!75,densely dashed] (0.55,-1.05)--(0.55,1.13);
+      \draw[gray!75,densely dashed] (-1.1,0.55)--(1.13,0.55);
+      \draw[cutblue,line width=1.1pt]
+        (-\ang:\rad) arc[start angle=-\ang,end angle=\ang,radius=\rad];
+      \draw[cutorange,line width=1.1pt]
+        ({90-\ang}:\rad) arc[start angle={90-\ang},end angle={90+\ang},radius=\rad];
+      \ifnum\panel=2
+        \draw[wallgreen,line width=2pt]
+        ({90-\ang}:\rad) arc[start angle={90-\ang},end angle=\ang,radius=\rad];
+      \fi
+      \draw[black!75] (0,0)--(0.55,0.55);
+      \fill (0,0) circle (0.65pt) node[below left] {$O$};
+      \fill (0.55,0.55) circle (0.65pt) node[above right,inner sep=2pt] {$P$};
+      \node[anchor=north,cutblue] at (0.55,-1.08) {$x=a$};
+      \node[anchor=east,cutorange] at (-1.1,0.55) {$y=b$};
+      \ifnum\panel=1
+        \node at (0,-1.48) {\textup{(a)} $\rho^2<T(\beta)$};
+      \else
+        \node at (0,-1.48) {\textup{(b)} $\rho^2>T(\beta)$};
+      \fi
+    \end{scope}
+  }
+\end{tikzpicture}
+\caption{Circular sections for the two half-space constraints in the
+example \(a=b>0\), \(\beta=\pi/2\). The point \(P\) is the intersection
+of the boundary lines and \(T(\beta)=\lVert P\rVert^2\). The thick
+common arc in (b) appears when the circle crosses the threshold.}
+\label{fig:arc-overlap}
+\end{figure}
+
+We compare this configuration with the one in
+which the two inward normals are opposite.
+The latter corresponds to a parallel slab (possibly empty),
+whose volume has a simple convex representation.
+The effect of rotating one of the normals
+can then be recovered by integrating its
+angular variation. More precisely, we will prove
+
 \begin{equation}\label{eq:wedge}
  W_\alpha(s)=W_\pi(s)+\frac{2}{3}
       \int_\alpha^\pi\pos{s-T(\beta)}^{3/2}\,d\beta .
@@ -103,7 +451,16 @@ are convex in \(s\). For at most one inequality the same slice formula
 applies with a half-line or the whole line. Constant inequalities either
 leave the region unchanged or make it empty.
 
-Fix a horizontal circle of radius \(\rho>0\) about the vertical axis.
+The remaining task is to understand the
+change in volume as the angle between the
+two normals varies. We do this on each
+horizontal circle, where the two half-space
+constraints become two circular arcs.
+The angular variation of their overlap
+has a particularly simple form.
+
+Fix a circle of radius \(\rho>0\) centered at the origin in the
+horizontal coordinate plane.
 Each constraint cuts an arc centered in the direction of its normal.
 When \(|a|,|b|<\rho\), let their half-widths be
 \(u=\arccos(a/\rho)\) and \(v=\arccos(b/\rho)\). Write
@@ -138,6 +495,13 @@ because \(T(\beta)\ge\max(a^2,b^2)\). This last bound follows from
 The exceptional radii at which an arc degenerates are null for radial
 integration.
 
+The geometric meaning of this calculation is that, for almost every
+angle \(\beta\), the angular overlap decreases at unit speed precisely
+when the intersection point of the two boundary lines lies strictly
+inside the circle of radius \(\rho\). The threshold
+for this change is therefore determined by
+\(T(\beta)\).
+
 For \(s>0\) the ball gives each horizontal radius \(\rho\le\sqrt s\)
 a vertical height \(2\sqrt{s-\rho^2}\). Multiply \eqref{eq:angle} by
 \(\rho\) times this height and integrate. Tonelli's theorem applies
@@ -150,13 +514,24 @@ integral, interpreted as zero when \(T(\beta)\ge s\), is
 This proves \eqref{eq:wedge}, which also holds for \(s\le0\).
 \end{proof}
 
+\subsection{Extension to higher dimensions}
+
+The preceding lemma is the only low-dimensional
+geometric inequality needed in the proof.
+We now show that the same convexity property
+holds in higher dimensions, provided that the
+number of half-space constraints is strictly
+smaller than the dimension.
+
 \begin{lemma}\label{lem:wall}
 If \(m\ge3\) and \(K\subset\R^m\) is cut out by at most \(m-1\)
 closed affine half-spaces, then \(W_K\) is convex. The same holds for
 a ball centered at any fixed point.
 \end{lemma}
 \begin{proof}
-Translate the center to the origin. Set aside at most two of the
+Translate the center to the origin. The idea is to choose a three-dimensional
+subspace along which all but at most two
+of the half-space constraints are constant. Set aside at most two of the
 inequalities so that at most \(m-3\) remain. Take a three-dimensional
 linear space \(E\) orthogonal to all the remaining normals. On a fiber
 \(y+E\), \(y\in E^\perp\), the remaining inequalities are constant.
@@ -166,14 +541,47 @@ evaluated at \(s-\lVert y\rVert^2\). Integrating the convexity inequality
 over \(E^\perp\) proves the claim.
 \end{proof}
 
-\section{A comparison of second differences}
-We now prove Theorem~\ref{th:main}. For \(N=1\) both quantities are
+\paragraph{A limitation of the convexity argument.}
+The restriction on the number of half-spaces
+in Lemma~\ref{lem:wall} cannot be removed in general.
+Indeed, let \(P\subset\R^{m-1}\) be a bounded
+simplex with nonempty interior, and consider
+\[
+ K=P\times\R\subset\R^m.
+\]
+Then \(K\) is an intersection of \(m\) affine
+half-spaces. For sufficiently large \(s\),
+\[
+ W_K(s)=2\int_P\sqrt{s-\lVert y\rVert^2}\,dy.
+\]
+The right-hand side is strictly concave in \(s\).
+Thus, a direct extension of our convexity
+inequality to \(m\) arbitrary half-space
+constraints is false.
+
+This example is not a counterexample to the
+Kneser--Poulsen conjecture, but indicates a
+limitation of the local convexity approach
+used in the present paper.
+
+\section{Proof of Theorem~\ref{th:main}}\label{sec:proof}
+
+\subsection{Continuous expansive motions}
+
+We now implement the strategy described in
+Section~\ref{sec:overview}, beginning with
+the construction of a regularized continuous
+expansive motion in higher dimensions. For \(N=1\) both quantities are
 translation invariant. Suppose \(N\ge2\) and first take positive radii.
 Let \(G_p,G_q\) be the Gram matrices of the \(N-1\) differences from an
-anchor in each configuration. For \(\varepsilon>0\) set
+anchor in each configuration. The squared pairwise distances are
+linear functions of the Gram matrix entries. Thus interpolation
+of the Gram matrices preserves monotonicity of the prescribed
+squared distances. For \(\varepsilon>0\) set
 \[
  G_\varepsilon(t)=(1-t)G_p+tG_q+\varepsilon I,\qquad 0\le t\le1 .
 \]
+
 This matrix is positive definite throughout the closed interval. A
 Cholesky factor \(R(t)\) satisfying \(R(t)^\mathsf{T}R(t)=G_\varepsilon(t)\)
 varies smoothly since all pivots are positive. Use its columns and an
@@ -186,19 +594,28 @@ affinely independent even if some original centers coincide. The
 endpoints of this motion will tend to the prescribed distance data as
 \(\varepsilon\downarrow0\).
 
+\subsection{Variation of union and intersection volumes}
+
 For \(\sigma\ge0\) replace each radius by \(\sqrt{r_i^2+\sigma}\).
 Write \(\cupvol(t,\sigma)\) and \(\capvol(t,\sigma)\) for the
-resulting union and intersection volumes in \(\R^D\). On every
-closed subinterval of \((0,1)\), the motion is smooth and the
-centers pairwise distinct. The Csik\'os first variation \cite{Csi},
-in its union and intersection forms \cite[Theorem~2]{BC}, reads
+resulting union and intersection volumes in \(\R^D\). On the entire
+closed interval \([0,1]\), the motion is smooth and the centers are
+affinely independent, hence pairwise distinct. Let \(c_i(t)\) denote
+the centers and set \(d_{ij}(t)=\lVert c_i(t)-c_j(t)\rVert\).
+The Csik\'os first variation formula~\cite{Csi},
+in its union and intersection forms \cite{Csi01} and
+\cite[Theorem~2]{BC}, reads
 \begin{align}
  \partial_t\cupvol(t,\sigma)&=\sum_{i<j}d'_{ij}(t)
       W^{\rm near}_{ij}(t,\sigma),\label{eq:flux}\\
  -\partial_t\capvol(t,\sigma)&=\sum_{i<j}d'_{ij}(t)
       W^{\rm far}_{ij}(t,\sigma).\notag
 \end{align}
-Both \(W\)'s measure \((D-1)\)-dimensional volumes. To describe the
+Here \(W^{\rm near}_{ij}(t,\sigma)\) and
+\(W^{\rm far}_{ij}(t,\sigma)\) denote the
+\((D-1)\)-dimensional volumes of the truncated
+walls in the nearest and farthest power
+diagrams, respectively. To describe the
 near wall, put \(\pi_i(x)=\lVert x-c_i(t)\rVert^2-r_i^2\) and take the
 hyperplane \(H_{ij}=\{\pi_i=\pi_j\}\). In this hyperplane impose
 \(\pi_i\le\pi_k\) for each \(k\ne i,j\), and clip by
@@ -209,14 +626,52 @@ independence guarantees that the comparison normals restricted to
 \(H_{ij}\) are linearly independent: a dependence of the restrictions
 would make a linear combination of \(c_k-c_i\), \(k\ne i,j\), a
 multiple of \(c_j-c_i\). Thus the weak comparisons describe the closure
-of the genuine common face. Clipping with a ball at tangency can
-contribute zero wall volume.
+of the genuine common face. Clipping at tangency gives zero wall volume.
+Figure~\ref{fig:power-walls} illustrates the two types of walls
+in a planar example.
 
-For fixed \(t\) the clip is a ball in \(H_{ij}\) centered at the
-orthogonal projection of \(c_i(t)\); its squared radius is
-\(\sigma+r_i^2-\operatorname{dist}(c_i(t),H_{ij})^2\). Each wall
-in \eqref{eq:flux} consequently has the form in Lemma~\ref{lem:wall}
-up to a constant shift of its argument. The count needed there is
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.25,font=\small]
+  \foreach \shift/\panel in {0/1,5.8/2}{
+    \begin{scope}[shift={(\shift,0)}]
+      \pgfmathsetmacro{\yy}{sqrt(1.6*1.6-1)}
+      \pgfmathsetmacro{\split}{(1.6*1.6-1)/(2*1.6)}
+      \foreach \xx/\y/\lab in {-1/0/i,1/0/j,0/1.6/k}{
+        \draw[gray!75,thin] (\xx,\y) circle (1.6);
+        \fill[black!75] (\xx,\y) circle (0.85pt)
+            node[below right,inner sep=2pt] {$c_{\lab}$};
+      }
+      \draw[gray!70,densely dashed] (0,-1.55)--(0,3.36);
+      \draw[gray!70,line width=0.5pt] (0,-\yy)--(0,\yy);
+      \ifnum\panel=1
+        \draw[wallgreen,line width=2.2pt] (0,-\yy)--(0,\split);
+        \node at (0,-1.95) {\textup{(a)} Nearest wall};
+      \else
+        \draw[cutblue,line width=2.2pt] (0,\split)--(0,\yy);
+        \node at (0,-1.95) {\textup{(b)} Farthest wall};
+      \fi
+      \fill (0,\split) circle (0.9pt) node[right,inner sep=2pt] {$v$};
+      \node[anchor=south] at (0,3.36) {$H_{ij}$};
+    \end{scope}
+  }
+\end{tikzpicture}
+\caption{Nearest and farthest walls for three equal-radius disks.
+The point \(v\) has equal power with respect to all three disks.
+The thick segments of the bisector \(H_{ij}\), clipped to the
+common disk section, are the walls entering the union and intersection
+variation formulas, respectively.}
+\label{fig:power-walls}
+\end{figure}
+
+\subsection{Monotonicity of the second differences}
+For fixed \(t\), the clipping condition defines a ball in \(H_{ij}\)
+centered at the orthogonal projection of \(c_i(t)\), or the empty set
+if the squared radius
+\(\sigma+r_i^2-\operatorname{dist}(c_i(t),H_{ij})^2\) is negative.
+Thus each wall volume in \eqref{eq:flux} has the form
+\(W_K(\sigma+\text{constant})\) from Lemma~\ref{lem:wall}, with the
+number of affine half-space constraints bounded by \(N-2\). Indeed,
 \[
  m=D-1=d+3,\qquad N-2\le d+2=m-1 .
 \]
@@ -227,11 +682,15 @@ and nonnegativity of each speed \(d'_{ij}\) give
  \frac{d}{dt}\Delta_h^2\cupvol(t)\ge0,\qquad
  \frac{d}{dt}\Delta_h^2\capvol(t)\le0 .
 \]
-The mean-value theorem compares any two interior times. Continuity of the
-volumes extends both comparisons to \(t=0,1\).
+The mean-value theorem gives
+\(\Delta_h^2\cupvol(0)\le\Delta_h^2\cupvol(1)\) and
+\(\Delta_h^2\capvol(0)\ge\Delta_h^2\capvol(1)\).
 
-\section{Return to the endpoint dimension}
-First remove the Gram regularization at each fixed \(h>0\).
+\subsection{Recovery of the original volumes}
+
+It remains to recover the desired comparisons in dimension \(d\).
+We first remove the Gram regularization at each fixed \(h>0\),
+and then let \(h\downarrow0\).
 At either endpoint the columns of \((G_b+\varepsilon I)^{1/2}\) and
 an anchored zero give a congruent configuration: the labeled squared
 distances agree, so an ambient isometry maps one to the other. The
@@ -270,64 +729,279 @@ gives the same conclusion for their unions. Continuity from above
 applies because the unions at \(k=0\) have finite volume.
 This completes the proof.\hfill\(\square\)
 
-\section*{Formal verification}
-The accompanying Lean~4.19.0 development proves the statement of
-Theorem~\ref{th:main} for the standard Euclidean Lebesgue measure.
-In \texttt{DPlusFour.lean}, the declaration
-\texttt{volume\_d\_plus\_four} takes a pairwise
-distance comparison and nonnegative radii as inputs.
-The code also gives the four-dimensional eight-ball specialization.
-\texttt{WallTheorem.lean} proves clipped-ball convexity, including
-affine offsets, degeneracies and both signs of the power-cell comparisons.
+\section{Arbitrarily many balls with bounded local intersections}\label{sec:local}
 
-The formal proof of the first variation works in the general position
-ensured by the Gram regularization. In coordinates centered at each
-site the ball stays fixed and its power cell is clipped by moving
-affine half-spaces. At a reference time, slice along the normal of one
-face. Outside the other cutting planes and the sphere rim, the clipped
-indicator is locally constant on the moving slice. Those exceptional
-sets have zero wall measure. Fubini's theorem and dominated convergence
-give the integral of the normal speed over the clipped face. Changing
-one cut at a time gives the derivative of the whole cell. Pairing the
-two contributions from a common wall cancels the terms involving the
-rotation of the normal and leaves the derivative of the center distance.
-Reversing the active inequality gives the far-cell sign.
-The declaration \texttt{csikos\_power\_variation}
-records this identity, with each ordered pair given half weight.
-The Lean sources, dependency versions and replay command accompany the preprint.
+We now prove Theorem~\ref{th:local} by combining Lemma~\ref{lem:wall}
+with the slicing reduction of~\cite[Corollary~4.2]{G}. Working with
+\(k\)-th forward differences in the squared-radius shift avoids any
+higher-order regularity assumptions on the power-diagram walls at
+\(\sigma=0\).
 
-\paragraph{Author contributions and use of AI.}
-Peiwei Wu and Qian Peng jointly directed the study, selected the
-four-dimensional eight-ball question and its generalization, and
-specified the scope of the volume comparisons and their formal
-verification. They used OpenAI Codex to search the literature,
-develop the reductions and proofs, implement and test the Lean
-formalization, and draft and edit the manuscript.
+\begin{proof}[Proof of Theorem~\ref{th:local}]
+If there exist distinct indices \(i,j\) with \(p_i=p_j\) and
+\(q_i=q_j\), assume without loss of generality that \(r_i\le r_j\) and
+remove the \(i\)-th ball. This preserves both \(U_d(p,r)\) and
+\(U_d(q,r)\), maintains the expansion \(p\to q\), and cannot increase
+the number of other balls meeting any remaining pairwise intersection.
+Repeating this step, we may assume that no two distinct indices satisfy
+both \(p_i=p_j\) and \(q_i=q_j\). If \(N=1\), the inequality holds by
+translation invariance, so assume \(N\ge2\).
 
-\begin{thebibliography}{9}
-\bibitem{B2008} K.~Bezdek, From the Kneser--Poulsen conjecture to
-ball-polyhedra, \emph{European J. Combin.} \textbf{29} (2008), 1820--1830.
-\href{https://doi.org/10.1016/j.ejc.2008.01.011}{doi:10.1016/j.ejc.2008.01.011}.
-\bibitem{BC} K.~Bezdek and R.~Connelly, Pushing disks apart---the
-Kneser--Poulsen conjecture in the plane, \emph{J. Reine Angew. Math.}
-\textbf{553} (2002), 221--236.
-\href{https://doi.org/10.1515/crll.2002.101}{doi:10.1515/crll.2002.101}.
-\bibitem{BL} K.~Bezdek and Z.~L\'angi, \emph{Volumetric Discrete Geometry},
-CRC Press, 2019, \S3.3, Open Problem~13.
-\href{https://doi.org/10.1201/9780429274572-3}{Chapter DOI}.
-\bibitem{Csi} B.~Csik\'os, On the volume of the union of balls,
-\emph{Discrete Comput. Geom.} \textbf{20} (1998), 449--461.
-\href{https://doi.org/10.1007/PL00009395}{doi:10.1007/PL00009395}.
-\bibitem{G} I.~Gorbovickis, Kneser--Poulsen conjecture for a small
-number of intersections, \emph{Contrib. Discrete Math.} \textbf{9}
-(2014), no.~1, 1--10.
-\href{https://doi.org/10.55016/ojs/cdm.v9i1.62082}{doi:10.55016/ojs/cdm.v9i1.62082}.
-\bibitem{SFP} S.~Strobl, A.~Formella, and T.~P\"oschel, Exact calculation
-of the overlap volume of spheres and mesh elements, \emph{J. Comput. Phys.}
-\textbf{311} (2016), 158--172.
-\href{https://doi.org/10.1016/j.jcp.2016.02.003}{doi:10.1016/j.jcp.2016.02.003}.
-\bibitem{WP} P.~Wu and Q.~Peng, The Kneser--Poulsen volume inequalities
-for seven balls in three dimensions, preprint and formalization (2026).
-\href{https://doi.org/10.5281/zenodo.24622075}{doi:10.5281/zenodo.24622075}.
-\end{thebibliography}
+Set \(k=\max(2,\lceil d/2\rceil)\) and \(D=d+2k\). Since \(2k\ge d\),
+the Bezdek--Connelly motion~\cite[Lemma~1]{BC}, embedded in
+\(\R^D=\R^{2d}\times\R^{2k-d}\) (omitting the last factor when
+\(2k=d\)) as
+\[
+ c_i(t)=\left(\frac{p_i+q_i}{2}+\frac{p_i-q_i}{2}\cos(\pi t),\,
+ \frac{p_i-q_i}{2}\sin(\pi t),\, 0\right),
+ \qquad t\in[0,1],
+\]
+is real-analytic on \([0,1]\) with \(c_i(0)=(p_i,0)\) and
+\(c_i(1)=(q_i,0)\). A direct calculation gives
+\[
+ \lVert c_i(t)-c_j(t)\rVert^2
+ =\frac{1+\cos(\pi t)}{2}\lVert p_i-p_j\rVert^2
+ +\frac{1-\cos(\pi t)}{2}\lVert q_i-q_j\rVert^2 .
+\]
+Because \(p\to q\) is an expansion and no pair has both \(p_i=p_j\) and
+\(q_i=q_j\), every pairwise distance \(d_{ij}(t)=\lVert c_i(t)-c_j(t)\rVert\)
+is continuous and nondecreasing on \([0,1]\), and smooth and strictly
+positive on \((0,1)\).
+
+We next isolate a uniform margin for empty triple intersections and
+choose generic positive radii. For each triple of distinct indices
+\((i,j,\ell)\) with
+\(B_d(p_i,r_i)\cap B_d(p_j,r_j)\cap B_d(p_\ell,r_\ell)=\varnothing\),
+the continuous coercive function
+\[
+ \Phi_{ij\ell}(x)=\max\bigl(\lVert x-p_i\rVert-r_i,\,
+ \lVert x-p_j\rVert-r_j,\,\lVert x-p_\ell\rVert-r_\ell\bigr)
+\]
+attains a strictly positive minimum \(m_{ij\ell}>0\) on \(\R^d\). Let
+\(\eta_0>0\) be the minimum of \(m_{ij\ell}\) over all such empty
+triples (or \(\eta_0=1\) if none is empty), and set
+\(\delta=\eta_0^2/4\). Whenever \(\tilde r\in(0,\infty)^N\) satisfies
+\(r_i<\tilde r_i<r_i+\eta_0/2\) for every \(i\), we have
+\(\sqrt{\tilde r_i^2+\sigma}\le \tilde r_i+\sqrt{\sigma}<r_i+\eta_0\)
+for all \(\sigma\in[0,\delta]\); hence every triple that was disjoint
+for \((p,r)\) remains disjoint for
+\((p,\sqrt{\tilde r^2+\sigma})\).
+
+For any radius vector \(\tilde r\in(0,\infty)^N\), the radical
+hyperplane \(H_{ij}(t)=\{\pi_i=\pi_j\}\) associated with the powers
+\(\pi_a(x)=\lVert x-c_a(t)\rVert^2-\tilde r_a^2\) is independent of a
+common squared-radius shift \(\sigma\) and is determined at each interior time by the nonzero
+real-analytic vector
+\[
+ v_{ij}(t)=\bigl(2(c_j(t)-c_i(t)),\,
+ \lVert c_j(t)\rVert^2-\lVert c_i(t)\rVert^2-(\tilde r_j^2-\tilde r_i^2)\bigr)
+ \in\R^{D+1}.
+\]
+For any triple of distinct indices \((i,j,\ell)\), the condition
+\(H_{ij}(t)=H_{i\ell}(t)\) is equivalent to the vanishing of the
+real-analytic function \(\lVert v_{ij}(t)\wedge v_{i\ell}(t)\rVert^2\)
+on \((0,1)\). Thus the set of times \(t\in(0,1)\) at which
+\(H_{ij}(t)=H_{i\ell}(t)\) is either discrete in \((0,1)\) or all of
+\((0,1)\). The latter requires \(H_{ij}(1/2)=H_{i\ell}(1/2)\), which
+occurs only if \(c_\ell(1/2)-c_i(1/2)=\lambda(c_j(1/2)-c_i(1/2))\) for
+some \(\lambda\in\R\setminus\{0,1\}\) and
+\((\tilde r_\ell^2-\tilde r_i^2)-\lambda(\tilde r_j^2-\tilde r_i^2)\)
+takes a single prescribed value. That equation defines a proper affine
+hyperplane in \((\tilde r_1^2,\dots,\tilde r_N^2)\in\R^N\). Avoiding the
+union of these finitely many hyperplanes, we may select a generic
+\(\tilde r\in(0,\infty)^N\) arbitrarily close to \(r\) with
+\(r_i<\tilde r_i<r_i+\eta_0/2\) such that the exceptional set
+\[
+ E=\bigcup_{i,j,\ell\text{ distinct}}\{t\in(0,1):H_{ij}(t)=H_{i\ell}(t)\}
+\]
+is discrete in \((0,1)\).
+
+Fix such a vector \(\tilde r\). For each pair \(i<j\), let
+\[
+ S_{ij}=\bigl\{\ell\ne i,j:\;
+ B_d\bigl(p_i,\sqrt{\tilde r_i^2+\delta}\bigr)\cap
+ B_d\bigl(p_j,\sqrt{\tilde r_j^2+\delta}\bigr)\cap
+ B_d\bigl(p_\ell,\sqrt{\tilde r_\ell^2+\delta}\bigr)\ne\varnothing\bigr\}.
+\]
+By the hypothesis of Theorem~\ref{th:local} and the choice of
+\(\eta_0\) and \(\delta\), we have \(|S_{ij}|\le d+2\). Now fix
+\(t\in(0,1)\setminus E\) and set
+\[
+ P_{ij}(t)=\bigl\{x\in H_{ij}(t):\pi_i(x)\le\pi_\ell(x)
+ \text{ for all }\ell\in S_{ij}\bigr\},
+\]
+which does not depend on \(\sigma\) and is either empty or an
+intersection of at most \(d+2\) closed affine half-spaces in
+\(H_{ij}(t)\cong\R^{d+2k-1}\) (after discarding any redundant constant
+inequalities). Let \(o_{ij}(t)\) be the orthogonal projection of
+\(c_i(t)\) onto \(H_{ij}(t)\), put
+\(s_{ij}(t)=\tilde r_i^2-\operatorname{dist}(c_i(t),H_{ij}(t))^2\),
+and define for all \(\sigma\in\R\),
+\[
+ \widetilde W_{ij}(t,\sigma)
+ =\vol_{D-1}\!\left\{x\in P_{ij}(t):
+ \lVert x-o_{ij}(t)\rVert^2\le s_{ij}(t)+\sigma\right\}.
+\]
+
+We claim that \(W^{\rm near}_{ij}(t,\sigma)=\widetilde W_{ij}(t,\sigma)\)
+for every \(\sigma\in[0,\delta]\). Indeed, take any
+\(\sigma\in[0,\delta]\) and any \(\ell\notin S_{ij}\cup\{i,j\}\). If a
+point \(x\in\R^D\) belonged to all three balls
+\(B_D(c_a(t),\sqrt{\tilde r_a^2+\sigma})\) for \(a\in\{i,j,\ell\}\),
+then since \(\sigma\le\delta\) and the map \(c_a(t)\mapsto p_a\) is
+\(1\)-Lipschitz, Kirszbraun's theorem~\cite{Kir34} would extend it to a
+point \(y\in\R^d\) with
+\(\lVert y-p_a\rVert\le\lVert x-c_a(t)\rVert\le\sqrt{\tilde r_a^2+\delta}\)
+for all \(a\in\{i,j,\ell\}\), contradicting \(\ell\notin S_{ij}\).
+Consequently, on the clipped bisector
+\(H_{ij}(t)\cap B_D(c_i(t),\sqrt{\tilde r_i^2+\sigma})\), the
+inequality \(\pi_i(x)<\pi_\ell(x)\) holds automatically for every
+\(\ell\notin S_{ij}\cup\{i,j\}\). Moreover, because \(t\notin E\), any
+three distinct power cells intersect inside \(H_{ij}(t)\cap H_{i\ell}(t)\),
+which has \((D-1)\)-dimensional measure zero, so the truncated wall
+\(W^{\rm near}_{ij}(t,\sigma)\) entering Csik\'os's variation
+formula~\cite{Csi} (see also~\cite[Theorem~2.2]{G}) agrees with
+\(\widetilde W_{ij}(t,\sigma)\) for all \(\sigma\in[0,\delta]\).
+
+Write \((\Delta_h\varphi)(s)=\varphi(s+h)-\varphi(s)\) for the
+forward difference of step \(h>0\), and let \(\Delta_h^n\) denote its
+\(n\)-fold iterate. We next show that
+\((\Delta_h^k \widetilde W_{ij}(t,\cdot))(0)\ge0\) for every \(h>0\).
+If \(P_{ij}(t)\) is empty, then \(\widetilde W_{ij}(t,\cdot)\equiv0\)
+and the inequality is trivial. Otherwise, let \(r_0=k-2\ge0\), so
+\(D-1=(d+3)+2r_0\). Inside the direction space of \(H_{ij}(t)\), the
+normals to the at most \(d+2\) nonconstant half-spaces defining
+\(P_{ij}(t)\) span a subspace of dimension at most \(d+2\), so their
+orthogonal complement has dimension at least
+\[
+ (d+2k-1)-(d+2)=2k-3>2(k-2)=2r_0.
+\]
+Choose a \(2r_0\)-dimensional linear subspace \(Y\) orthogonal to all
+these normals, and set \(X=o_{ij}(t)+Y^\perp\subset H_{ij}(t)\). Then
+\(\dim X=d+3\), and \(P_{ij}(t)\) is invariant under translations along
+\(Y\). Define
+\[
+ g(u)=\vol_{d+3}\!\left\{x\in X\cap P_{ij}(t):
+ \lVert x-o_{ij}(t)\rVert^2\le s_{ij}(t)+u\right\},
+ \qquad u\in\R.
+\]
+Since \(X\cap P_{ij}(t)\) is cut out in \(\R^{d+3}\) by at most
+\(d+2=(d+3)-1\) closed affine half-spaces, Lemma~\ref{lem:wall} shows
+that \(g\) is convex on \(\R\).
+
+When \(r_0=0\) (that is, \(k=2\)), we have
+\(\widetilde W_{ij}(t,\sigma)=g(\sigma)\) for all \(\sigma\in\R\), and
+convexity of \(g\) gives
+\((\Delta_h^2\widetilde W_{ij}(t,\cdot))(0)=(\Delta_h^2 g)(0)\ge0\).
+When \(r_0\ge1\), slicing along \(Y\) (the reduction
+behind~\cite[Corollary~4.2]{G}) yields, for every \(\sigma\in\R\),
+\[
+ \widetilde W_{ij}(t,\sigma)
+ =\frac{\pi^{r_0}}{r_0!}\int_{X\cap P_{ij}(t)}
+ \pos{\sigma-\rho(x)}^{r_0}\,dx,
+\]
+where \(\rho(x)=\lVert x-o_{ij}(t)\rVert^2-s_{ij}(t)\). Since
+\[
+ \frac{\pos{\sigma-\rho(x)}^{r_0}}{r_0!}
+ =\int_{-\infty}^\sigma\int_{-\infty}^{u_1}\cdots\int_{-\infty}^{u_{r_0-1}}
+ \mathbf{1}_{\{\rho(x)\le u_{r_0}\}}\,du_{r_0}\cdots du_1,
+\]
+Tonelli's theorem implies that \(\widetilde W_{ij}(t,\sigma)\) is
+\(\pi^{r_0}\) times the \(r_0\)-fold antiderivative of \(g\) on \(\R\).
+Applying the identity
+\((\Delta_h H)(s)=\int_0^h\varphi(s+\tau)\,d\tau\)
+with \(H(s)=\int_{-\infty}^s\varphi(u)\,du\), successively to the
+\(r_0\) antiderivatives yields, for every \(h>0\),
+\[
+ (\Delta_h^k \widetilde W_{ij}(t,\cdot))(0)
+ =\Delta_h^2\bigl(\Delta_h^{k-2}\widetilde W_{ij}(t,\cdot)\bigr)(0)
+ =\pi^{r_0}\int_{[0,h]^{r_0}}
+ (\Delta_h^2 g)(\tau_1+\cdots+\tau_{r_0})\,d\tau_1\cdots d\tau_{r_0}\ge0,
+\]
+by the convexity of \(g\). For any \(0<h\le\delta/k\), all shifts
+\(0,h,\dots,kh\) lie in \([0,\delta]\), where
+\(W^{\rm near}_{ij}(t,\sigma)=\widetilde W_{ij}(t,\sigma)\), and hence
+\((\Delta_h^k W^{\rm near}_{ij}(t,\cdot))(0)\ge0\).
+
+Let \(\cupvol(t,\sigma)\) be the union volume in \(\R^D\) for the
+centers \(c(t)\) and squared radii \(\tilde r_i^2+\sigma\), and write
+\(\Delta_h^k\cupvol(t)=(\Delta_h^k\cupvol(t,\cdot))(0)\). For any
+\(0<h\le\delta/k\), Csik\'os's first variation formula~\cite{Csi}
+(see~\cite[Theorem~2.2]{G}) yields
+\[
+ \frac{d}{dt}\Delta_h^k\cupvol(t)
+ =\sum_{i<j}d'_{ij}(t)\,(\Delta_h^k W^{\rm near}_{ij}(t,\cdot))(0)\ge0
+\]
+on every open interval in \((0,1)\setminus E\). Because \(E\) is
+discrete in \((0,1)\), every compact subinterval
+\([\tau_1,\tau_2]\subset(0,1)\) meets \(E\) in only finitely many
+points. Together with the continuity of \(t\mapsto\Delta_h^k\cupvol(t)\)
+on \([0,1]\), this gives
+\(\Delta_h^k\cupvol(0)\le\Delta_h^k\cupvol(1)\).
+
+To recover the \(d\)-dimensional union volumes, note that at each
+endpoint \(b\in\{p,q\}\) embedded in \(\R^d\times\{0\}\subset\R^{d+2k}\),
+the \(2k\)-dimensional normal fiber above \(x\in\R^d\) has volume
+\(\pi^k\phi_k(M_b(x)+\sigma)\), where \(\phi_k(u)=(u)_+^k/k!\) and
+\(M_b(x)=\max_i(\tilde r_i^2-\lVert x-b_i\rVert^2)\). By the same
+\(k\)-fold antiderivative identity,
+\[
+ \frac{(\Delta_h^k\phi_k)(u)}{h^k}
+ =\frac{1}{h^k}\int_{[0,h]^k}
+ \mathbf{1}_{\{u+\tau_1+\cdots+\tau_k\ge0\}}\,d\tau_1\cdots d\tau_k
+ \in[0,1]
+\]
+for every \(u\in\R\) and \(h>0\). This quotient equals \(1\) whenever
+\(u\ge0\) and vanishes whenever \(u<0\) and \(0<h<-u/k\); thus it
+converges pointwise to \(\mathbf{1}_{\{u\ge0\}}\) as \(h\downarrow0\),
+with spatial support contained in the fixed bounded union
+\(\bigcup_{i=1}^N B_d(b_i,\sqrt{\tilde r_i^2+\delta})\) for all
+\(0<h\le\delta/k\). Fubini's theorem and dominated convergence therefore
+give
+\[
+ \pi^k U_d(p,\tilde r)
+ =\lim_{h\downarrow0}h^{-k}\Delta_h^k\cupvol(0)
+ \le\lim_{h\downarrow0}h^{-k}\Delta_h^k\cupvol(1)
+ =\pi^k U_d(q,\tilde r),
+\]
+so \(U_d(p,\tilde r)\le U_d(q,\tilde r)\). Finally, choosing a sequence
+of generic vectors \(\tilde r^{(m)}\) decreasing strictly to \(r\)
+(within \((r_i,r_i+\min(\eta_0/2,1/m))\) for each \(i\)) and applying
+continuity from above for finite unions of decreasing compact balls
+gives \(U_d(p,r)\le U_d(q,r)\).
+\end{proof}
+
+\begin{remark}\label{rem:local-cap}
+Under the hypothesis of Theorem~\ref{th:local}, the intersection
+inequality \(I_d(p,r)\ge I_d(q,r)\) also holds, but requires no new
+argument. Indeed, if \(\bigcap_{i=1}^N B_d(p_i,r_i)=\varnothing\), then
+Kirszbraun's theorem~\cite{Kir34} implies
+\(\bigcap_{i=1}^N B_d(q_i,r_i)=\varnothing\), so
+\(I_d(p,r)=0=I_d(q,r)\). Otherwise (assuming \(N\ge2\), the case
+\(N=1\) being trivial), every ball meets every pairwise intersection,
+so the hypothesis forces \(N-2\le d+2\), i.e., \(N\le d+4\), and
+Theorem~\ref{th:main} applies directly.
+\end{remark}
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng selected the eight-ball problem in four dimensions
+following their work on seven balls, and directed the study of both
+volume inequalities for arbitrary radii. They used OpenAI Codex to
+investigate the higher-dimensional lift, develop the clipped-ball
+convexity argument, search the literature, implement and test the Lean
+formalization, and draft and revise the manuscript.
+
+The Lean~4 proof of Theorem~\ref{th:main}, archived at
+\href{https://doi.org/10.5281/zenodo.24623358}{doi:10.5281/zenodo.24623358},
+has main declaration \texttt{KneserPoulsen.volume\_d\_plus\_four}.
+Theorem~\ref{th:local} is proved in Section~\ref{sec:local}.
+
+\section*{Acknowledgments}
+We thank Igors Gorbovickis for helpful comments on an earlier version
+of this paper, in particular for pointing out the connection
+with~\cite{Gor13} and for suggesting the extension in
+Theorem~\ref{th:local}.
+
+\bibliographystyle{amsalpha}
+\bibliography{reference}
 \end{document}
